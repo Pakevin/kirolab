@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motor de Campañas Personalizadas — Resumen Ejecutivo</title>
+    <style>
+        :root {
+            --navy: #1a2744;
+            --dark-blue: #2c3e6b;
+            --accent: #0078d4;
+            --accent-light: #4da6ff;
+            --bg: #f8f9fc;
+            --card-bg: #ffffff;
+            --text: #2d3748;
+            --text-light: #64748b;
+            --success: #10b981;
+            --border: #e2e8f0;
+            --gradient-start: #1a2744;
+            --gradient-end: #2c3e6b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(0,120,212,0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header-brand {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 1rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .header-meta span {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.85);
+        }
+
+        /* Main container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Section styling */
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+
+        .section-content {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
+        }
+
+        .section-content p {
+            margin-bottom: 1rem;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .section-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Solution highlights */
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .solution-item {
+            background: linear-gradient(135deg, #f0f7ff, #e8f4f8);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .solution-item h4 {
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .solution-item p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Architecture diagram */
+        .architecture-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Component cards */
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .component-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.25rem;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .component-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .component-card .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .component-card h4 {
+            font-size: 0.9rem;
+            color: var(--navy);
+            margin-bottom: 0.3rem;
+        }
+
+        .component-card p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Tech decisions table */
+        .decisions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .decisions-table th {
+            background: var(--navy);
+            color: white;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .decisions-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .decisions-table tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .decisions-table tr:hover {
+            background: #eef2ff;
+        }
+
+        /* Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--navy), var(--dark-blue));
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .metric-card .value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            color: var(--accent-light);
+        }
+
+        .metric-card .label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Tech stack */
+        .stack-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .stack-tag {
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            color: var(--dark-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #c7d2fe;
+            transition: background 0.2s ease;
+        }
+
+        .stack-tag:hover {
+            background: linear-gradient(135deg, #dbeafe, #c7d2fe);
+        }
+
+        /* Next steps */
+        .next-steps-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .next-steps-list li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .next-steps-list li:last-child {
+            border-bottom: none;
+        }
+
+        .next-steps-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--navy);
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-brand {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.25rem;
+        }
+
+        .footer-sub {
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .section-content {
+                padding: 1.25rem;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .metric-card .value {
+                font-size: 1.6rem;
+            }
+
+            .decisions-table {
+                font-size: 0.8rem;
+            }
+
+            .decisions-table th, .decisions-table td {
+                padding: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .components-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-brand">NTT DATA — Kiro Lab 2025</div>
+            <h1>Motor de Campañas Personalizadas</h1>
+            <p>Resumen Ejecutivo de Arquitectura</p>
+            <div class="header-meta">
+                <span>📋 Cliente: Banco (ficticio)</span>
+                <span>🏢 Equipo: NTT DATA</span>
+                <span>📅 Julio 2025</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Problema de Negocio -->
+        <section class="section">
+            <h2 class="section-title">Problema de Negocio</h2>
+            <div class="section-content">
+                <p><strong>Situación actual:</strong> El banco lanza campañas de forma masiva y genérica a sus 4 millones de clientes. Las ofertas no se adaptan al perfil ni al contexto del usuario, lo que genera bajas tasas de conversión y una experiencia deteriorada.</p>
+                <p><strong>Impacto:</strong> El cliente recibe múltiples ofertas irrelevantes, generando fatiga y reduciendo la confianza en la banca digital. El retorno de inversión de las campañas es subóptimo.</p>
+                <p><strong>Necesidad:</strong> Un motor de decisión que seleccione en tiempo real la mejor oferta para cada cliente, combinando datos de comportamiento, productos y contexto, con control de frecuencia para evitar sobreexposición.</p>
+            </div>
+        </section>
+
+        <!-- Solución Propuesta -->
+        <section class="section">
+            <h2 class="section-title">Solución Propuesta</h2>
+            <div class="section-content">
+                <p>Un motor de decisión en tiempo real desplegado sobre AWS que evalúa el perfil del cliente contra todas las campañas activas y selecciona la oferta óptima en menos de 300 ms.</p>
+                <div class="solution-grid">
+                    <div class="solution-item">
+                        <h4>🎯 Decisión en Tiempo Real</h4>
+                        <p>Motor que evalúa +50 campañas simultáneas y selecciona la oferta con mayor propensión de conversión por cliente.</p>
+                    </div>
+                    <div class="solution-item">
+                        <h4>🤖 Scoring con ML</h4>
+                        <p>Modelo de propensión entrenado diariamente con datos de interacciones reales. Promotión automática solo si mejora el AUC-ROC.</p>
+                    </div>
+                    <div class="solution-item">
+                        <h4>⏱️ Control de Frecuencia</h4>
+                        <p>Reglas configurables por día, semana y mes. Límites por categoría de campaña e intervalo mínimo entre ofertas.</p>
+                    </div>
+                    <div class="solution-item">
+                        <h4>📊 Retroalimentación Continua</h4>
+                        <p>Registro de interacciones (impresiones, clics, conversiones) que alimenta el reentrenamiento diario del modelo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arquitectura -->
+        <section class="section">
+            <h2 class="section-title">Arquitectura</h2>
+            <div class="architecture-container">
+                <div class="mermaid">
+flowchart TB
+    subgraph Canales["Canales Digitales"]
+        APP[App Móvil]
+        WEB[Web Banking]
+    end
+
+    subgraph Ingesta["Pipeline de Ingesta"]
+        KDS[Kinesis Data Streams]
+        LI[Lambda - Ingesta Processor]
+        DLQ[SQS Dead-Letter Queue]
+    end
+
+    subgraph Storage["Almacenamiento"]
+        DDB[(DynamoDB - Feature Store)]
+        S3B[S3 - Data Lake]
+    end
+
+    subgraph ML["ML Platform"]
+        SM_EP[SageMaker Endpoint - Scoring]
+        SM_TR[SageMaker Training Job]
+        SM_REG[Model Registry]
+    end
+
+    subgraph Decision["Motor de Decisión"]
+        APIGW[API Gateway]
+        LMD[Lambda - Decision Engine]
+        RULES[(DynamoDB - Reglas)]
+        FREQ[(DynamoDB - Frecuencia)]
+    end
+
+    subgraph Orchestration["Orquestación"]
+        SF[Step Functions - Reentrenamiento]
+        EB[EventBridge - Scheduler]
+    end
+
+    subgraph Observability["Observabilidad"]
+        CW[CloudWatch]
+        QS[QuickSight - Dashboards]
+    end
+
+    APP & WEB -->|eventos| KDS
+    APP & WEB -->|solicitud| APIGW
+
+    KDS --> LI
+    LI -->|features| DDB
+    LI -->|errores| DLQ
+    LI -->|raw| S3B
+
+    APIGW --> LMD
+    LMD -->|perfil| DDB
+    LMD -->|scores| SM_EP
+    LMD -->|reglas| RULES
+    LMD -->|frecuencia| FREQ
+
+    S3B --> SM_TR
+    SM_TR --> SM_REG
+    SM_REG -->|deploy| SM_EP
+
+    EB -->|trigger diario| SF
+    SF -->|orquestar| SM_TR
+
+    LMD --> CW
+    S3B --> QS
+                </div>
+            </div>
+        </section>
+
+        <!-- Componentes Principales -->
+        <section class="section">
+            <h2 class="section-title">Componentes Principales</h2>
+            <div class="components-grid">
+                <div class="component-card">
+                    <div class="icon">📥</div>
+                    <h4>Pipeline de Ingesta</h4>
+                    <p>Kinesis + Lambda. Captura eventos en streaming a 10K/s</p>
+                </div>
+                <div class="component-card">
+                    <div class="icon">🗄️</div>
+                    <h4>Feature Store</h4>
+                    <p>DynamoDB on-demand. Latencia &lt;50ms para perfiles</p>
+                </div>
+                <div class="component-card">
+                    <div class="icon">🧠</div>
+                    <h4>Modelo de Scoring</h4>
+                    <p>SageMaker Endpoint con auto-scaling y A/B testing</p>
+                </div>
+                <div class="component-card">
+                    <div class="icon">⚡</div>
+                    <h4>Motor de Decisión</h4>
+                    <p>Lambda con Provisioned Concurrency. &lt;300ms E2E</p>
+                </div>
+                <div class="component-card">
+                    <div class="icon">🚦</div>
+                    <h4>Reglas de Frecuencia</h4>
+                    <p>Contadores con TTL por día, semana y mes</p>
+                </div>
+                <div class="component-card">
+                    <div class="icon">🔄</div>
+                    <h4>Reentrenamiento Diario</h4>
+                    <p>Step Functions + EventBridge. Blue-green deployment</p>
+                </div>
+                <div class="component-card">
+                    <div class="icon">📈</div>
+                    <h4>Observabilidad</h4>
+                    <p>CloudWatch + QuickSight. Alertas en p99 y error rate</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Decisiones Técnicas -->
+        <section class="section">
+            <h2 class="section-title">Decisiones Técnicas</h2>
+            <div class="section-content" style="padding: 0; overflow: hidden;">
+                <table class="decisions-table">
+                    <thead>
+                        <tr>
+                            <th>Tecnología</th>
+                            <th>Justificación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>AWS CDK (TypeScript)</strong></td>
+                            <td>Infraestructura como código real: loops, condicionales, abstracciones reutilizables. Testing nativo con assertions sobre el template generado.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DynamoDB</strong></td>
+                            <td>Latencia single-digit ms garantizada, escalado automático on-demand, TTL nativo para expiración de contadores de frecuencia.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SageMaker</strong></td>
+                            <td>Optimizado para ML serving con auto-scaling por invocaciones, A/B testing nativo (shadow variant) y Model Registry integrado.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lambda</strong></td>
+                            <td>Escalado automático a 1000+ concurrencias sin gestión de servidores. Provisioned Concurrency elimina cold starts en p99.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kinesis Data Streams</strong></td>
+                            <td>Menor overhead operativo que MSK. Integración nativa con Lambda y escalado automático para 10K eventos/s.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Step Functions</strong></td>
+                            <td>Orquestación visual con reintentos, manejo de errores y ejecución condicional para el pipeline de reentrenamiento.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Métricas de Diseño -->
+        <section class="section">
+            <h2 class="section-title">Métricas de Diseño</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="value">4M</div>
+                    <div class="label">Clientes elegibles</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value">&lt;300ms</div>
+                    <div class="label">Latencia recomendación</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value">+50</div>
+                    <div class="label">Campañas simultáneas</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value">Diario</div>
+                    <div class="label">Reentrenamiento ML</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stack Tecnológico -->
+        <section class="section">
+            <h2 class="section-title">Stack Tecnológico</h2>
+            <div class="section-content">
+                <p>Servicios AWS utilizados en la arquitectura:</p>
+                <div class="stack-grid">
+                    <span class="stack-tag">Amazon Kinesis</span>
+                    <span class="stack-tag">AWS Lambda</span>
+                    <span class="stack-tag">Amazon DynamoDB</span>
+                    <span class="stack-tag">Amazon SageMaker</span>
+                    <span class="stack-tag">AWS Step Functions</span>
+                    <span class="stack-tag">Amazon EventBridge</span>
+                    <span class="stack-tag">API Gateway</span>
+                    <span class="stack-tag">Amazon CloudWatch</span>
+                    <span class="stack-tag">Amazon S3</span>
+                    <span class="stack-tag">Amazon SNS</span>
+                    <span class="stack-tag">Amazon QuickSight</span>
+                    <span class="stack-tag">Amazon SQS</span>
+                    <span class="stack-tag">AWS CDK</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Próximos Pasos -->
+        <section class="section">
+            <h2 class="section-title">Próximos Pasos</h2>
+            <div class="section-content">
+                <ul class="next-steps-list">
+                    <li>Despliegue en entorno de desarrollo con datos sintéticos para validación end-to-end</li>
+                    <li>Integración con fuentes de datos reales del banco (CRM, core bancario)</li>
+                    <li>Entrenamiento del modelo inicial con datos históricos de campañas anteriores</li>
+                    <li>Pruebas de carga con simulación de 4M clientes y 10K eventos/s</li>
+                    <li>Validación de latencia &lt;300ms en escenarios de pico</li>
+                    <li>Integración con canales de distribución (push notifications, banners in-app)</li>
+                    <li>Configuración de dashboards de negocio en QuickSight para el equipo de marketing</li>
+                    <li>Plan de rollout gradual: piloto con 10% de clientes → expansión progresiva</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-brand">NTT DATA — Kiro Lab 2025</div>
+        <div class="footer-sub">Motor de Campañas Personalizadas | Spec-Driven Development</div>
+    </footer>
+
+    <!-- Mermaid CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#eef2ff',
+                primaryTextColor: '#1a2744',
+                primaryBorderColor: '#0078d4',
+                lineColor: '#64748b',
+                secondaryColor: '#f0f7ff',
+                tertiaryColor: '#f8f9fc',
+                fontSize: '14px'
+            },
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+
+</body>
+</html>

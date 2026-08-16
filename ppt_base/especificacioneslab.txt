@@ -1,0 +1,173 @@
+Kiro Lab
+
+1.Objetivo de la sesión
+
+Ciclo de vida 360°
+Vivir la planificación completa de un proyecto de datos, de punta a punta.
+
+Spec-Driven Development
+Traducir una necesidad de negocio en especificaciones técnicas trazables dentro de Kiro.
+
+Arquitectura como código
+Convertir el diseño de la solución en IaC desplegable en AWS
+
+Comunicación al cliente
+Explicar la solución de forma clara mediante un HTML ejecutivo.
+
+
+2 El enfoque 360° del proyecto
+
+Levantamiento: Entender a fondo el contexto y la necesidad real del cliente
+Alcance: Definir qué incluye y qué NO incluye la solución
+Supuestos: Condiciones que el equipo asume como ciertas para avanzar
+Roles: Quién hace qué dentro del equipo de trabajo
+Cronograma: Hitos, tiempos y entregables de la ejecución
+Historias de usuario: Necesidades funcionales desde la perspectiva de quien usa la solución
+Arquitectura: Stack tecnológico elegido y diseño de la solución
+
+3 Entregables del laboratorio
+
+Plan de proyecto 360°
+Levantamiento, alcance, supuestos, roles y cronograma documentados.
+
+Especificaciones en Kiro
+requirements.md, design.md y tasks.md — Spec-Driven Development.
+
+Arquitectura como código (IaC)
+Repositorio con la infraestructura AWS definida en código.
+
+Página HTML del proyecto
+Resumen ejecutivo para presentar la solución al "cliente".
+
+4 Roles del equipo y reglas del juego
+
+Product Owner (cliente interno)
+Define el problema, valida alcance y prioriza
+
+Arquitecto de datos
+Diseña la solución y el diagrama de arquitectura
+
+Data / ML Engineer
+Construye specs, historias de usuario e IaC
+
+Presentador
+Comunica la solución en el HTML final
+
+
+REGLAS DEL JUEGO
+Todo el equipo participa en la planificación, no solo quien "sabe Kiro
+Las decisiones técnicas quedan documentadas en Kiro (specs), no solo en la cabeza del equipo
+El IaC debe ser código válido y coherente con el diagrama, aunque no se despliegue
+La presentación final es el HTML, no un slide ni una demo en vivo del código
+Se vale reutilizar patrones conocidos, siempre que justifiquen la decisión
+
+5 proyecto asignado
+
+Motor de campañas personalizadas
+
+"Un banco requiere entregar la oferta más relevante a cada cliente en el momento justo, dentro de sus canales digitales. Hoy las campañas se lanzan de forma masiva y genérica, con bajas tasas de conversión.”
+
+EL RETO
+Diseñar un motor de decisión que calcule la mejor oferta para cada cliente en tiempo real, en app o web
+Combinar datos de comportamiento, productos contratados y contexto para decidir la oferta
+Evitar sobreexponer al cliente: definir reglas de frecuencia entre campañas simultáneas
+Medir el impacto de cada recomendación para retroalimentar el modelo
+
+Fuera de alcance (sugerido): No se espera integrar canales de campaña reales: el foco es la arquitectura del motor de decisión y su pipeline
+
+SUPUESTOS DE ESCALA (PARA DIMENSIONAR LA ARQUITECTURA)
+
+4M
+Clientes elegibles para campañas
+
+< 300 ms
+Latencia de la recomendación
+
++50
+Campañas activas simultáneas
+
+Diario
+Reentrenamiento del modelo
+
+
+6 ¿Qué es Kiro?
+Un IDE que trabaja con Spec-Driven Development: primero se define QUÉ y POR QUÉ, y solo después se genera el código.
+
+Specs
+Convierten una necesidad de negocio en tres documentos versionados: requirements.md, design.md y tasks.md, antes de escribir código
+
+Steering
+Reglas y contexto persistente del proyecto (stack, convenciones, estándares) que Kiro aplica a todas las specs.
+
+Hooks
+Automatizaciones que se disparan ante eventos del proyecto (ej. guardar un archivo, completar una tarea) para reducir trabajo repetitivo.
+
+MCP (Model Context Protocol)
+Conecta a Kiro con herramientas y sistemas externos (AWS, SharePoint, Jira, etc.) para leer y actuar sobre otros sistemas
+
+Modos de ejecución
+Autopilot (autónomo) o Supervised (paso a paso, con aprobación del equipo), según cuánto control quieran mantener
+
+En este laboratorio usarán principalmente Specs; Steering, Hooks y MCP son opcionales para equipos que quieran ir más allá
+
+7 Historias de usuario y criterios de aceptación
+
+FORMATO
+Como [rol], quiero [necesidad],
+para [beneficio].
+
+CRITERIO DE ACEPTACIÓN (FORMATO EARS)
+Cuando [evento], el sistema
+deberá [respuesta esperada].
+
+EJEMPLO APLICADO A OTRO PROYECTO
+Historia de usuario
+Como analista de riesgo, quiero recibir una alerta de una transacción sospechosa en menos de 2 segundos, para poder bloquearla antes de que se autorice.
+
+Criterio de aceptación
+Cuando el score de fraude de una transacción supere el umbral definido, el sistema deberá generar una alerta y notificar al equipo de riesgo en menos de 2 segundos.
+
+8 Arquitectura como código (IaC) en AWS
+
+CÓMO LO HACEN
+El diseño de design.md se traduce a código de infraestructura, no solo a un diagrama
+Elijan una herramienta de IaC (AWS CDK, CloudFormation o Terraform) y justifiquen la elección
+Pueden usar Kiro para generar un primer esqueleto de IaC a partir de sus specs
+El código no necesita desplegarse, pero debe ser válido y coherente con el diagrama
+
+MENÚ DE SERVICIOS AWS
+Ingesta
+Kinesis, MSK, Lambda, Glue
+Almacenamiento
+S3, Lake Formation
+Procesamiento y analítica
+Glue, EMR, Athena, Redshift
+ML / IA
+SageMaker, Bedrock
+Orquestación
+Step Functions, EventBridge
+Visualización
+QuickSight
+
+9 Cómo se evalúa
+
+Claridad del alcance y supuestos
+El problema del cliente está bien delimitado, sin ambigüedad
+
+Calidad de las historias de usuario
+Son trazables a criterios de aceptación claros y verificables
+
+Justificación tecnológica
+El stack elegido responde al problema, no es una elección genérica
+
+Coherencia entre diagrama e IaC
+El código de infraestructura refleja fielmente la arquitectura propuesta
+
+Claridad de la presentación HTML
+El "cliente" entiende la solución sin ayuda del equipo
+
+10 Cierre y próximos pasos
+Compartan su repositorio con specs (Kiro) e IaC, y su HTML de presentación
+Guarden este flujo de Spec-Driven Development como referencia para proyectos reales
+Feedback rápido: ¿qué funcionó? ¿qué mejorarían del laboratorio?
+
